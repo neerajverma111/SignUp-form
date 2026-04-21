@@ -1,0 +1,53 @@
+@use '../../styles/variables' as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.required {
+  color: $color-text-muted;
+  font-weight: 500;
+}
+
+.input {
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: $color-text;
+  background: $color-surface-elevated;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &::placeholder {
+    color: $color-text-muted;
+  }
+
+  &:hover:not(:focus) {
+    border-color: #cbd5e1;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-border-focus;
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.2);
+    background: $color-surface;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: $color-error;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgb(220 38 38 / 0.2);
+    }
+  }
+}

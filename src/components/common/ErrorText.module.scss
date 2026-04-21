@@ -1,0 +1,8 @@
+@use '../../styles/variables' as *;
+
+.errorText {
+  margin: 0.35rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: $color-error;
+}
